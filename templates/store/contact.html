@@ -1,0 +1,163 @@
+{% extends 'store/base.html' %}
+{% load custom_filters %}
+{% block title %}Contact Us — Kamtronics Technology Pvt. Ltd.{% endblock %}
+{% block content %}
+
+<div class="page-hero">
+  <div class="container">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb mb-3"><li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li><li class="breadcrumb-item active">Contact Us</li></ol></nav>
+    <h1>Contact Us</h1>
+    <p style="color:rgba(255,255,255,.8);font-size:1.05rem;max-width:580px;margin-top:.5rem;">Reach our team for product enquiries, pricing, installation support, or general questions.</p>
+  </div>
+</div>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-5">
+
+      <!-- CONTACT DETAILS -->
+      <div class="col-lg-5">
+        <h3 class="fw-bold mb-4">Get in Touch</h3>
+
+        <div class="d-flex flex-column gap-4">
+          <div class="d-flex gap-3">
+            <div style="width:50px;height:50px;background:rgba(13,71,161,.1);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="bi bi-geo-alt-fill" style="color:var(--primary);font-size:1.3rem;"></i></div>
+            <div>
+              <h6 class="fw-bold mb-1">Corporate Office</h6>
+              <p class="text-muted mb-0" style="font-size:.88rem;line-height:1.65;">A-6, Plot No. 14 & 15, DLF Industrial Area,<br>Behind Moti Nagar Metro Station,<br>New Delhi – 110015, India</p>
+            </div>
+          </div>
+          <div class="d-flex gap-3">
+            <div style="width:50px;height:50px;background:rgba(13,71,161,.1);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="bi bi-building" style="color:var(--primary);font-size:1.3rem;"></i></div>
+            <div>
+              <h6 class="fw-bold mb-1">Branch Office</h6>
+              <p class="text-muted mb-0" style="font-size:.88rem;line-height:1.65;">Plot 31-32, Shreeji Industrial Estate,<br>Raipur Mill Compound, Saraspur,<br>Ahmedabad, Gujarat – 380018</p>
+            </div>
+          </div>
+          <div class="d-flex gap-3">
+            <div style="width:50px;height:50px;background:rgba(13,71,161,.1);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="bi bi-telephone-fill" style="color:var(--primary);font-size:1.3rem;"></i></div>
+            <div>
+              <h6 class="fw-bold mb-1">Phone</h6>
+              <a href="tel:+919711623905" class="d-block text-decoration-none" style="color:var(--primary);font-weight:600;font-size:.92rem;">+91-9711623905</a>
+              <a href="tel:+919711623901" class="d-block text-decoration-none" style="color:var(--primary);font-weight:600;font-size:.92rem;">+91-9711623901</a>
+              <a href="tel:+919711623990" class="d-block text-decoration-none" style="color:var(--primary);font-weight:600;font-size:.92rem;">+91-9711623990</a>
+            </div>
+          </div>
+          <div class="d-flex gap-3">
+            <div style="width:50px;height:50px;background:rgba(13,71,161,.1);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="bi bi-envelope-fill" style="color:var(--primary);font-size:1.3rem;"></i></div>
+            <div>
+              <h6 class="fw-bold mb-1">Email</h6>
+              <a href="mailto:sales@kamtronics.com" class="d-block text-decoration-none" style="color:var(--primary);font-weight:600;font-size:.92rem;">sales@kamtronics.com</a>
+              <a href="mailto:info@kamtronics.com" class="d-block text-decoration-none" style="color:var(--primary);font-weight:600;font-size:.92rem;">info@kamtronics.com</a>
+            </div>
+          </div>
+          <div class="d-flex gap-3">
+            <div style="width:50px;height:50px;background:#e8f5e9;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="bi bi-whatsapp" style="color:#25d366;font-size:1.3rem;"></i></div>
+            <div>
+              <h6 class="fw-bold mb-1">WhatsApp</h6>
+              <a href="https://wa.me/919711623905" class="d-block text-decoration-none" style="color:#25d366;font-weight:600;font-size:.92rem;" target="_blank">Chat on WhatsApp: +91-9711623905</a>
+              <p class="text-muted mb-0" style="font-size:.8rem;">Mon–Sat: 9:00 AM – 6:00 PM IST</p>
+            </div>
+          </div>
+          <div class="d-flex gap-3">
+            <div style="width:50px;height:50px;background:rgba(13,71,161,.1);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="bi bi-clock-fill" style="color:var(--primary);font-size:1.3rem;"></i></div>
+            <div>
+              <h6 class="fw-bold mb-1">Business Hours</h6>
+              <p class="mb-0" style="font-size:.88rem;color:var(--text-muted);">Monday – Saturday: <strong style="color:var(--text-dark);">9:00 AM – 6:00 PM</strong></p>
+              <p class="mb-0" style="font-size:.88rem;color:var(--text-muted);">Sunday: Closed</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Social -->
+        <div class="mt-4 pt-4 border-top">
+          <h6 class="fw-bold mb-3">Follow Us</h6>
+          <div class="d-flex gap-2">
+            <a href="https://www.facebook.com/kamtronicstechnologypvtltd" class="social-btn" style="background:var(--bg-light);color:var(--primary);" title="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="https://www.linkedin.com/in/KamtronicsTechnologyPvtLtd" class="social-btn" style="background:var(--bg-light);color:var(--primary);" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a href="https://www.youtube.com/channel/UCQZRrc1db9MhmbWTLZTgH2w" class="social-btn" style="background:var(--bg-light);color:#ff0000;" title="YouTube"><i class="bi bi-youtube"></i></a>
+            <a href="https://wa.me/919711623905" class="social-btn" style="background:var(--bg-light);color:#25d366;" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTACT FORM -->
+      <div class="col-lg-7">
+        <div class="card border-0 shadow rounded-4 p-4 p-lg-5">
+          <h4 class="fw-bold mb-1">Send Us a Message</h4>
+          <p class="text-muted mb-4" style="font-size:.88rem;">Our team will respond within 24 business hours.</p>
+          <form method="post">
+            {% csrf_token %}
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold" style="font-size:.85rem;">Full Name *</label>
+                {{ form.name }}
+                {% if form.name.errors %}<div class="text-danger" style="font-size:.8rem;">{{ form.name.errors.0 }}</div>{% endif %}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold" style="font-size:.85rem;">Email Address *</label>
+                {{ form.email }}
+                {% if form.email.errors %}<div class="text-danger" style="font-size:.8rem;">{{ form.email.errors.0 }}</div>{% endif %}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold" style="font-size:.85rem;">Phone / WhatsApp *</label>
+                {{ form.phone }}
+                {% if form.phone.errors %}<div class="text-danger" style="font-size:.8rem;">{{ form.phone.errors.0 }}</div>{% endif %}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold" style="font-size:.85rem;">Company Name</label>
+                {{ form.company }}
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold" style="font-size:.85rem;">Message / Requirements *</label>
+                {{ form.message }}
+                {% if form.message.errors %}<div class="text-danger" style="font-size:.8rem;">{{ form.message.errors.0 }}</div>{% endif %}
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-primary-k btn-lg w-100 fw-bold">
+                  <i class="bi bi-send-fill me-2"></i>Send Message
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Map Embed -->
+        <div class="mt-4 rounded-4 overflow-hidden" style="border:1.5px solid var(--border);">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3501.482!2d77.1416!3d28.6448!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d03b0c7000001%3A0x1!2sDLF+Industrial+Area%2C+Moti+Nagar%2C+New+Delhi!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin" width="100%" height="260" style="border:0;display:block;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="py-5" style="background:var(--bg-light);">
+  <div class="container">
+    <div class="text-center mb-4">
+      <span class="section-tag">FAQ</span>
+      <h3 class="section-title" style="font-size:1.6rem;">Frequently Asked Questions</h3>
+      <div class="divider"></div>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="accordion" id="faqAccordion">
+          {% for faq in "Do you provide installation support?:Yes, our trained engineers provide on-site installation, commissioning, and operator training across India.|What is the warranty on your machines?:All Kamtronics machines come with a standard 1-year warranty covering manufacturing defects. Extended warranties and AMC contracts are also available.|Can you make custom ultrasonic machines?:Yes. We have an in-house R&D team that designs custom machines based on your specific production requirements.|Do you export your machines?:Yes, Kamtronics exports under our Kamsonic brand. We supply to clients across Asia, Middle East, and Africa.|What is the lead time for a new machine?:Lead time typically ranges from 2–6 weeks depending on the model and specifications. Please contact us for exact timelines.|Do you supply spare parts separately?:Yes, all ultrasonic spare parts including boosters, transducers, horns, and generator boxes are available separately."|split:"," %}
+          {% with parts=faq.split:':' %}
+          <div class="accordion-item border-0 mb-2 rounded-3 shadow-sm">
+            <h2 class="accordion-header">
+              <button class="accordion-button {% if not forloop.first %}collapsed{% endif %} fw-semibold rounded-3" type="button" data-bs-toggle="collapse" data-bs-target="#faq{{ forloop.counter }}" style="font-size:.9rem;background:#fff;">{{ parts.0 }}</button>
+            </h2>
+            <div id="faq{{ forloop.counter }}" class="accordion-collapse collapse {% if forloop.first %}show{% endif %}" data-bs-parent="#faqAccordion">
+              <div class="accordion-body" style="font-size:.88rem;color:var(--text-muted);line-height:1.7;padding-top:.5rem;">{% if parts|length > 1 %}{{ parts.1 }}{% endif %}</div>
+            </div>
+          </div>
+          {% endwith %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

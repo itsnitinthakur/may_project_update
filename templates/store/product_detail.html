@@ -1,0 +1,191 @@
+{% extends 'store/base.html' %}
+{% block title %}{{ product.name }} — Kamtronics Technology{% endblock %}
+{% block content %}
+
+<div class="page-hero" style="padding:2.5rem 0 2rem;">
+  <div class="container">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb mb-2"><li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li><li class="breadcrumb-item"><a href="{% url 'products' %}">Products</a></li><li class="breadcrumb-item"><a href="{% url 'products' %}?category={{ product.category.slug }}">{{ product.category.name }}</a></li><li class="breadcrumb-item active">{{ product.name|truncatechars:40 }}</li></ol></nav>
+    <h1 style="font-size:1.75rem;">{{ product.name }}</h1>
+  </div>
+</div>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-5">
+      <!-- LEFT: Product Image + Actions -->
+      <div class="col-lg-5">
+        <div class="sticky-top" style="top:90px;">
+          <!-- Main Image -->
+          <div style="border-radius:16px;overflow:hidden;border:1.5px solid var(--border);background:var(--bg-light);min-height:320px;display:flex;align-items:center;justify-content:center;">
+            {% if product.image_url %}
+            <img src="{{ product.image_url }}" alt="{{ product.name }}" style="width:100%;max-height:380px;object-fit:cover;" onerror="this.outerHTML='<div style=\'padding:4rem;text-align:center;\'><i class=\'bi bi-gear-fill\' style=\'font-size:5rem;color:var(--primary);opacity:.3;\'></i><p class=\'text-muted mt-3 mb-0\' style=\'font-size:.85rem;\'>Product Image</p></div>'">
+            {% else %}
+            <div style="padding:4rem;text-align:center;"><i class="bi bi-gear-fill" style="font-size:5rem;color:var(--primary);opacity:.3;"></i><p class="text-muted mt-3 mb-0" style="font-size:.85rem;">Product Image</p></div>
+            {% endif %}
+          </div>
+
+          <!-- Model / Category Badges -->
+          <div class="d-flex flex-wrap gap-2 mt-3">
+            <span class="badge rounded-pill px-3 py-2" style="background:rgba(13,71,161,.1);color:var(--primary);font-size:.78rem;">{{ product.category.name }}</span>
+            {% if product.model_number %}<span class="badge rounded-pill px-3 py-2 bg-light text-dark border" style="font-size:.78rem;"><i class="bi bi-tag-fill me-1"></i>{{ product.model_number }}</span>{% endif %}
+            {% if product.is_featured %}<span class="badge rounded-pill px-3 py-2 bg-warning text-dark" style="font-size:.78rem;">⭐ Featured</span>{% endif %}
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="d-grid gap-2 mt-4">
+            <a href="#enquiry-form" class="btn btn-accent btn-lg fw-bold"><i class="bi bi-chat-dots-fill me-2"></i>Send Enquiry / Get Quote</a>
+            <a href="https://wa.me/919711623905?text=Hello%20Kamtronics%2C%20I%20am%20interested%20in%20{{ product.name|urlencode }}%20(Model:%20{{ product.model_number|urlencode }}).%20Please%20share%20pricing." class="btn btn-lg fw-semibold" style="background:#25d366;border:none;color:#fff;border-radius:9px;" target="_blank"><i class="bi bi-whatsapp me-2"></i>WhatsApp Enquiry</a>
+            <a href="tel:+919711623905" class="btn btn-outline-k btn-lg"><i class="bi bi-telephone-fill me-2"></i>Call: +91-9711623905</a>
+          </div>
+
+          <!-- Trust -->
+          <div class="mt-4 p-3 rounded-3" style="background:var(--bg-light);border:1.5px solid var(--border);">
+            <div class="d-flex flex-column gap-2">
+              <div class="d-flex align-items-center gap-2"><i class="bi bi-shield-check-fill" style="color:var(--primary);"></i><span style="font-size:.83rem;">ISO 9001:2008 Certified Quality</span></div>
+              <div class="d-flex align-items-center gap-2"><i class="bi bi-truck" style="color:var(--primary);"></i><span style="font-size:.83rem;">Pan-India Delivery & Installation</span></div>
+              <div class="d-flex align-items-center gap-2"><i class="bi bi-headset" style="color:var(--primary);"></i><span style="font-size:.83rem;">After-Sales Support Available</span></div>
+              <div class="d-flex align-items-center gap-2"><i class="bi bi-tools" style="color:var(--primary);"></i><span style="font-size:.83rem;">Genuine Spare Parts Provided</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Product Info -->
+      <div class="col-lg-7">
+        <!-- Overview -->
+        <span class="section-tag">{{ product.category.name }}</span>
+        <h1 style="font-size:1.7rem;font-weight:800;line-height:1.3;margin-bottom:.75rem;">{{ product.name }}</h1>
+        <p style="font-size:1rem;color:var(--text-muted);line-height:1.75;margin-bottom:1.5rem;">{{ product.short_description }}</p>
+
+        <!-- Price on request badge -->
+        <div class="d-inline-flex align-items-center gap-2 px-4 py-2 mb-4 rounded-3" style="background:linear-gradient(90deg,rgba(13,71,161,.08),rgba(255,111,0,.07));border:1.5px solid rgba(13,71,161,.15);">
+          <i class="bi bi-tag-fill" style="color:var(--accent);"></i>
+          <span style="font-weight:700;color:var(--primary);">Price on Request</span>
+          <span style="color:var(--text-muted);font-size:.85rem;">— Contact us for best pricing</span>
+        </div>
+
+        <!-- Tabs -->
+        <ul class="nav nav-tabs mb-4" style="border-bottom:2px solid var(--border);">
+          <li class="nav-item"><a class="nav-link active fw-semibold" data-bs-toggle="tab" href="#tab-desc" style="border:none;border-bottom:3px solid transparent;color:var(--text-muted);padding:.75rem 1.25rem;">Description</a></li>
+          {% if product.specifications %}<li class="nav-item"><a class="nav-link fw-semibold" data-bs-toggle="tab" href="#tab-specs" style="border:none;border-bottom:3px solid transparent;color:var(--text-muted);padding:.75rem 1.25rem;">Specifications</a></li>{% endif %}
+          <li class="nav-item"><a class="nav-link fw-semibold" data-bs-toggle="tab" href="#tab-enquiry" style="border:none;border-bottom:3px solid transparent;color:var(--text-muted);padding:.75rem 1.25rem;">Enquire Now</a></li>
+        </ul>
+
+        <div class="tab-content">
+          <!-- Description Tab -->
+          <div class="tab-pane fade show active" id="tab-desc">
+            <div style="color:var(--text-muted);line-height:1.8;font-size:.93rem;white-space:pre-line;">{{ product.full_description }}</div>
+          </div>
+
+          <!-- Specs Tab -->
+          {% if product.specifications %}
+          <div class="tab-pane fade" id="tab-specs">
+            <table class="table spec-table">
+              <tbody>
+                {% for spec_line in product.specifications.split:'|' %}
+                {% if spec_line.strip %}
+                <tr>
+                  {% with parts=spec_line.split:':' %}
+                  <td class="fw-semibold" style="width:40%;color:var(--text-dark);">{{ parts.0|striptags }}</td>
+                  <td style="color:var(--text-muted);">{% if parts|length > 1 %}{{ parts.1|striptags }}{% endif %}</td>
+                  {% endwith %}
+                </tr>
+                {% endif %}
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          {% endif %}
+
+          <!-- Enquiry Tab -->
+          <div class="tab-pane fade" id="tab-enquiry">
+            <div id="enquiry-form"></div>
+            <div class="p-4 rounded-3" style="background:var(--bg-light);border:1.5px solid var(--border);">
+              <h6 class="fw-bold mb-3"><i class="bi bi-envelope-fill me-2" style="color:var(--primary);"></i>Send Product Enquiry</h6>
+              <form method="post">
+                {% csrf_token %}
+                <div class="row g-3">
+                  <div class="col-md-6">{{ form.name.label_tag }}{{ form.name }}</div>
+                  <div class="col-md-6">{{ form.email.label_tag }}{{ form.email }}</div>
+                  <div class="col-md-6">{{ form.phone.label_tag }}{{ form.phone }}</div>
+                  <div class="col-md-6">{{ form.company.label_tag }}{{ form.company }}</div>
+                  <div class="col-12">{{ form.message.label_tag }}{{ form.message }}</div>
+                  <div class="col-12"><button type="submit" class="btn btn-primary-k btn-lg px-5 fw-bold">Submit Enquiry <i class="bi bi-send-fill ms-2"></i></button></div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENQUIRY FORM SECTION (also at bottom for direct anchor) -->
+<section id="enquiry-section" class="py-5" style="background:var(--bg-light);" id="enquiry-form">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="text-center mb-4">
+          <span class="section-tag">Quick Enquiry</span>
+          <h3 class="section-title" style="font-size:1.6rem;">Interested in {{ product.name }}?</h3>
+          <p class="section-lead" style="font-size:.9rem;">Fill in your details and our sales team will get back to you within 24 hours with pricing and availability.</p>
+        </div>
+        <div class="card border-0 shadow-sm rounded-4 p-4">
+          <form method="post">
+            {% csrf_token %}
+            <div class="row g-3">
+              <div class="col-md-6"><label class="form-label fw-semibold" style="font-size:.85rem;">Full Name *</label>{{ form.name }}</div>
+              <div class="col-md-6"><label class="form-label fw-semibold" style="font-size:.85rem;">Email Address *</label>{{ form.email }}</div>
+              <div class="col-md-6"><label class="form-label fw-semibold" style="font-size:.85rem;">Phone / WhatsApp *</label>{{ form.phone }}</div>
+              <div class="col-md-6"><label class="form-label fw-semibold" style="font-size:.85rem;">Company Name</label>{{ form.company }}</div>
+              <div class="col-12"><label class="form-label fw-semibold" style="font-size:.85rem;">Message / Requirements *</label>{{ form.message }}</div>
+              <div class="col-12 text-center"><button type="submit" class="btn btn-accent btn-lg px-5 fw-bold"><i class="bi bi-send-fill me-2"></i>Send Enquiry</button></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED PRODUCTS -->
+{% if related_products %}
+<section class="py-5">
+  <div class="container">
+    <h4 class="fw-bold mb-4">Related Products</h4>
+    <div class="row g-4">
+      {% for rp in related_products %}
+      <div class="col-lg-3 col-md-6">
+        <div class="product-card">
+          <div class="img-wrap">
+            {% if rp.image_url %}<img src="{{ rp.image_url }}" alt="{{ rp.name }}" onerror="this.outerHTML='<div class=\'img-placeholder\'><i class=\'bi bi-gear-fill\'></i></div>'">{% else %}<div class="img-placeholder"><i class="bi bi-gear-fill"></i></div>{% endif %}
+          </div>
+          <div class="card-body">
+            <h6 class="card-title" style="font-size:.88rem;">{{ rp.name }}</h6>
+            <a href="{% url 'product_detail' rp.slug %}" class="btn btn-primary-k w-100 mt-2" style="font-size:.82rem;">View Details</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% endblock %}
+{% block extra_js %}
+<script>
+// Make active nav-tab underline
+document.querySelectorAll('.nav-tabs .nav-link').forEach(link=>{
+  link.addEventListener('shown.bs.tab',e=>{
+    document.querySelectorAll('.nav-tabs .nav-link').forEach(l=>l.style.borderBottom='3px solid transparent');
+    e.target.style.borderBottom='3px solid var(--primary)';
+    e.target.style.color='var(--primary)';
+  });
+});
+// Set first active
+const first=document.querySelector('.nav-tabs .nav-link.active');
+if(first){first.style.borderBottom='3px solid var(--primary)';first.style.color='var(--primary)';}
+</script>
+{% endblock %}

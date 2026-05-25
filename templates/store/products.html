@@ -1,0 +1,97 @@
+{% extends 'store/base.html' %}
+{% block title %}Products — Kamtronics Technology Pvt. Ltd.{% endblock %}
+{% block content %}
+
+<div class="page-hero">
+  <div class="container">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb mb-3"><li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li><li class="breadcrumb-item active">Products</li></ol></nav>
+    <h1>Our Product Range</h1>
+    <p style="color:rgba(255,255,255,.8);font-size:1.05rem;max-width:620px;margin-top:.5rem;">Explore our complete range of ultrasonic machines — from welding to bag making. ISO 9001:2008 quality guaranteed.</p>
+  </div>
+</div>
+
+<section class="py-5">
+  <div class="container">
+    <!-- Search + Filter Bar -->
+    <div class="row g-3 mb-4 align-items-center">
+      <div class="col-md-5">
+        <form method="get" action="{% url 'products' %}">
+          {% if selected_category %}<input type="hidden" name="category" value="{{ selected_category.slug }}">{% endif %}
+          <div class="input-group">
+            <span class="input-group-text bg-white border-end-0"><i class="bi bi-search" style="color:var(--text-muted);"></i></span>
+            <input type="text" name="q" class="form-control border-start-0 ps-0" placeholder="Search machines, models..." value="{{ search_query }}">
+            <button class="btn btn-primary-k" type="submit">Search</button>
+          </div>
+        </form>
+      </div>
+      <div class="col-md-7">
+        <div class="d-flex flex-wrap gap-2 align-items-center">
+          <span style="font-size:.83rem;color:var(--text-muted);font-weight:500;">Filter:</span>
+          <a href="{% url 'products' %}{% if search_query %}?q={{ search_query }}{% endif %}" class="btn btn-sm {% if not selected_category %}btn-primary-k{% else %}btn-outline-k{% endif %} rounded-pill px-3">All</a>
+          {% for cat in categories %}
+          <a href="{% url 'products' %}?category={{ cat.slug }}{% if search_query %}&q={{ search_query }}{% endif %}" class="btn btn-sm {% if selected_category.slug == cat.slug %}btn-primary-k{% else %}btn-outline-k{% endif %} rounded-pill px-3">{{ cat.name|truncatechars:22 }}</a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Results Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+      <div>
+        <h5 class="fw-bold mb-0">
+          {% if selected_category %}{{ selected_category.name }}{% elif search_query %}Results for "{{ search_query }}"{% else %}All Products{% endif %}
+        </h5>
+        <p class="text-muted mb-0" style="font-size:.85rem;">{{ products.count }} product{{ products.count|pluralize }} found</p>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="row g-4">
+      {% for product in products %}
+      <div class="col-lg-4 col-md-6">
+        <div class="product-card">
+          <div class="img-wrap">
+            {% if product.image_url %}
+            <img src="{{ product.image_url }}" alt="{{ product.name }}" onerror="this.outerHTML='<div class=\'d-flex align-items-center justify-content-center w-100 h-100\'><i class=\'bi bi-gear-fill img-placeholder\'></i></div>'">
+            {% else %}
+            <div class="img-placeholder"><i class="bi bi-gear-fill"></i></div>
+            {% endif %}
+            {% if product.is_featured %}<span class="badge bg-warning text-dark position-absolute" style="top:10px;left:10px;font-size:.7rem;">⭐ Featured</span>{% endif %}
+          </div>
+          <div class="card-body">
+            <span class="cat-badge mb-2 d-inline-block">{{ product.category.name|truncatechars:28 }}</span>
+            <h5 class="card-title">{{ product.name }}</h5>
+            <p class="card-text mb-2">{{ product.short_description|truncatechars:105 }}</p>
+            {% if product.model_number %}
+            <div class="mb-3" style="font-size:.78rem;color:var(--text-muted);background:var(--bg-light);padding:.35rem .65rem;border-radius:6px;display:inline-block;"><i class="bi bi-tag-fill me-1"></i>Model: <strong>{{ product.model_number }}</strong></div>
+            {% endif %}
+            <div class="d-flex gap-2 mt-auto">
+              <a href="{% url 'product_detail' product.slug %}" class="btn btn-primary-k flex-fill text-center">View Details</a>
+              <a href="{% url 'contact' %}" class="btn btn-outline-k flex-fill text-center">Enquire</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-12">
+        <div class="text-center py-5">
+          <i class="bi bi-search" style="font-size:3.5rem;color:var(--text-muted);opacity:.4;"></i>
+          <h5 class="mt-3 fw-bold">No Products Found</h5>
+          <p class="text-muted">Try a different search term or <a href="{% url 'products' %}">view all products</a>.</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="background:var(--bg-light);padding:3.5rem 0;">
+  <div class="container text-center">
+    <h4 class="fw-bold mb-2">Can't Find What You're Looking For?</h4>
+    <p class="text-muted mb-3">Contact our sales team for custom configurations, bulk orders, and product demonstrations.</p>
+    <a href="{% url 'contact' %}" class="btn btn-primary-k btn-lg px-5">Contact Our Experts</a>
+  </div>
+</section>
+
+{% endblock %}
